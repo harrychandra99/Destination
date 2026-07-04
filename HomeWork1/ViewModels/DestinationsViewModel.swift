@@ -9,7 +9,6 @@ import Foundation
 import Combine
 
 enum ViewState {
-    case idle
     case loading
     case success(cities: [DestinationEntity])
     case error(message: String)
@@ -17,7 +16,7 @@ enum ViewState {
 
 @MainActor
 class DestinationsViewModel: ObservableObject {
-    @Published var state: ViewState = .idle
+    @Published var state: ViewState = .loading
     @Published var searchText = ""
     @Published var filteredDestinations: [DestinationEntity] = []
     
@@ -33,12 +32,14 @@ class DestinationsViewModel: ObservableObject {
             .receive(on: RunLoop.main)
             .sink { [weak self] text in
                 guard let self = self else { return }
-                if text.isEmpty {
-                    self.filteredDestinations = self.allDestinations
-                } else {
-                    self.filteredDestinations = self.allDestinations.filter { destination in
-                        destination.country.localizedCaseInsensitiveContains(text)
-                    }
+                
+                guard !text.isEmpty else {
+                    self.filteredDestinations = self.filteredDestinations
+                    return
+                }
+                
+                self.filteredDestinations = self.allDestinations.filter { destination in
+                    destination.country.localizedStandardContains(text)
                 }
             }
             .store(in: &cancellables)
@@ -47,9 +48,9 @@ class DestinationsViewModel: ObservableObject {
     func loadDestinations() async {
         self.state = .loading
         
-        do{
+        do {
             let dtos = try await apiService.fetchDestinations()
-            let entities = dtos.map{ dto in
+            let entities = dtos.map { dto in
                 DestinationMapper.mapResponseToEntity(dto: dto)
             }
             self.allDestinations = entities

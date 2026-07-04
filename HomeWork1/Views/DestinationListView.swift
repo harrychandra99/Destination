@@ -15,8 +15,6 @@ struct DestinationListView: View {
         NavigationStack {
             Group {
                 switch viewModel.state {
-                case .idle:
-                    Color.clear
                 case .loading:
                     loadingView
                 case .success(let destinations):
@@ -54,10 +52,6 @@ extension DestinationListView {
                                 EmptyView()
                             }
                                 .opacity(0)
-                            
-//                            NavigationLink(destination: DestinationDetailView(destination: destination)) {
-//                                        EmptyView()
-//                                    }
                             
                         )
                         .buttonStyle(.plain)

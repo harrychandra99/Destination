@@ -24,7 +24,7 @@ struct InfoBadgeView: View {
                 Text(value)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .lineLimit(1) // Mencegah teks melar ke bawah jika terlalu panjang
+                    .lineLimit(1) 
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

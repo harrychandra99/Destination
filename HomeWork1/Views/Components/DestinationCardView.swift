@@ -67,12 +67,8 @@ extension DestinationCardView {
     }
     
     private var badgeColor: Color {
-        switch city.priceColorName {
-        case "green": return Color.green
-        case "orange": return Color.orange
-        case "red": return Color.red
-        default: return Color.gray
-        }
+        let priceLevel = Constant.PriceLevelColor(rawValue: city.priceColorName)
+        return priceLevel?.color ?? .gray
     }
     
     private var footerBadges: some View {

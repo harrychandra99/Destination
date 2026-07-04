@@ -9,16 +9,9 @@ import Foundation
 
 struct DestinationMapper{
     static func mapResponseToEntity(dto: DestinationDTO) -> DestinationEntity {
-        let colorName: String
         
-        if dto.price <= 1 {
-            colorName = "green"
-        } else if dto.price == 2 {
-            colorName = "orange"
-        } else {
-            colorName = "red"
-        }
-        
+        let levelPriceColorName = Constant.PriceLevelColor.determine(from: dto.price).rawValue
+
         return DestinationEntity(
             id: dto.id,
             country: dto.country,
@@ -29,7 +22,7 @@ struct DestinationMapper{
             description: dto.description,
             imageURL: URL(string: dto.imageURL),
             flagURL: URL(string: dto.flagURL),
-            priceColorName: colorName
+            priceColorName: levelPriceColorName
         )
     }
 }
