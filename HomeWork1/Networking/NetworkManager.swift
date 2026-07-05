@@ -9,6 +9,7 @@ import Foundation
 
 struct NetworkManager {
     
+    //mending singleton apa static func fetch data aja soalnya singletonnya aja ga dipke disini distruct ini ga ada parameter buat diinit singleton
     static let shared = NetworkManager()
     
     private init() {}
